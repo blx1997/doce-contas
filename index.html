@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doce Contas — custo e preço certo de cada produto</title>
+<meta name="description" content="Programa para confeitarias, restaurantes e quem vende comida: calcule o custo de cada receita, o preço certo de venda, controle vendas e veja seu lucro. Windows e Android. 7 dias grátis.">
+<meta property="og:title" content="Doce Contas — custo e preço certo de cada produto">
+<meta property="og:description" content="Calcule custos, preços e lucro da sua confeitaria ou restaurante. Windows e Android. 7 dias grátis.">
+<meta property="og:image" content="img/inicio.png">
+<meta name="theme-color" content="#1E6FB8">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" d="M3 5.5 10.5 4.4v7.1H3V5.5Zm0 13 7.5 1.1v-7H3v5.9Zm8.4 1.2L21 21v-8.4h-9.6v7.1Zm0-15.4v7.2H21V3l-9.6 1.3Z"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" d="M17.6 9.48 19.44 6.3a.38.38 0 0 0-.65-.38l-1.86 3.22a11.4 11.4 0 0 0-9.86 0L5.21 5.92a.38.38 0 0 0-.65.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52ZM7 15.25A1.25 1.25 0 1 1 8.25 14 1.25 1.25 0 0 1 7 15.25Zm10 0A1.25 1.25 0 1 1 18.25 14 1.25 1.25 0 0 1 17 15.25Z"/></symbol>
+  <symbol id="i-receita" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2Zm0 0A2 2 0 0 0 6 21h12M8 7h6M8 11h6"/></symbol>
+  <symbol id="i-preco" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8ZM7.5 7.5h.01"/></symbol>
+  <symbol id="i-invisivel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2v4M12 18v4M4.9 4.9l2.9 2.9M16.2 16.2l2.9 2.9M2 12h4M18 12h4M4.9 19.1l2.9-2.9M16.2 7.8l2.9-2.9"/></symbol>
+  <symbol id="i-vendas" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18M7 15l4-4 3 3 6-6"/></symbol>
+  <symbol id="i-calc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm2 4h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/></symbol>
+  <symbol id="i-nota" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M8 8h3v3H8zM13 13h3v3h-3zM13 8h3M8 16h3"/></symbol>
+  <symbol id="i-nuvem" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M17.5 19H7a5 5 0 1 1 1.6-9.74A6 6 0 0 1 20 11.5a3.75 3.75 0 0 1-2.5 7.5Z"/></symbol>
+</svg>
+
+<header class="barra">
+  <div class="largura">
+    <a href="#"><img src="img/logo.png" alt="Doce Contas"></a>
+    <nav>
+      <a href="#recursos">O que faz</a>
+      <a href="#precos">Preços</a>
+      <a href="#instalar">Como instalar</a>
+      <a href="#perguntas">Dúvidas</a>
+      <a class="botao primario pequeno" href="#baixar">Baixar grátis</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="heroi" id="baixar">
+    <div class="largura">
+      <div>
+        <span class="etiqueta">7 dias grátis · sem cartão</span>
+        <h1>Saiba o <span>custo</span> e o <span>preço certo</span> de cada produto.</h1>
+        <p class="sub">O Doce Contas calcula quanto custa cada receita, sugere o preço de venda com a margem que você quer e mostra o lucro do mês. Para confeitarias, restaurantes e quem vende comida.</p>
+        <div class="baixar">
+          <a class="botao primario baixar-windows" href="#instalar">
+            <svg><use href="#i-windows"/></svg>
+            <span class="rotulo">Baixar para Windows<small>Computador</small></span>
+          </a>
+          <a class="botao secundario baixar-android" href="#instalar">
+            <svg><use href="#i-android"/></svg>
+            <span class="rotulo">Baixar para Android<small>Celular</small></span>
+          </a>
+        </div>
+        <p class="versao-atual" id="versao-atual">Uma conta só para o computador e o celular — os dados ficam salvos na nuvem.</p>
+      </div>
+      <div class="vitrine">
+        <img class="tela-pc" src="img/inicio.png" alt="Tela inicial do Doce Contas no computador: receitas, ingredientes, produtos, lucro do mês e produtos mais lucrativos" width="1672" height="941">
+        <img class="tela-celular" src="img/celular-inicio.png" alt="Tela inicial do Doce Contas no celular" width="412" height="900">
+      </div>
+    </div>
+  </section>
+
+  <section id="recursos">
+    <div class="largura">
+      <div class="titulo-secao">
+        <h2>Tudo para cobrar o preço certo</h2>
+        <p>Cadastre o que você compra uma vez. O Doce Contas faz as contas daí em diante.</p>
+      </div>
+      <div class="recursos">
+        <div class="recurso"><div class="icone c1"><svg><use href="#i-receita"/></svg></div><h3>Ingredientes e receitas</h3><p>Cadastre o preço de cada ingrediente e monte suas receitas em gramas, ml, xícaras ou colheres. O custo sai na hora.</p></div>
+        <div class="recurso"><div class="icone c2"><svg><use href="#i-preco"/></svg></div><h3>Preço sugerido</h3><p>Escolha a margem de lucro e veja o preço de venda ideal. Um aviso mostra quando um produto está dando menos lucro do que devia.</p></div>
+        <div class="recurso"><div class="icone c3"><svg><use href="#i-invisivel"/></svg></div><h3>Custos invisíveis</h3><p>Gás, energia, aluguel e o seu trabalho entram na conta, para o preço cobrir tudo de verdade.</p></div>
+        <div class="recurso"><div class="icone c4"><svg><use href="#i-vendas"/></svg></div><h3>Vendas e relatórios</h3><p>Registre as vendas (até as dos aplicativos, com a taxa) e veja faturamento, lucro e os produtos que mais rendem. Salve em PDF.</p></div>
+        <div class="recurso"><div class="icone c1"><svg><use href="#i-nota"/></svg></div><h3>Lê a nota do mercado</h3><p>Aponte a câmera para o QR Code do cupom fiscal e os preços dos ingredientes se atualizam sozinhos.</p></div>
+        <div class="recurso"><div class="icone c2"><svg><use href="#i-calc"/></svg></div><h3>Calculadora de medidas</h3><p>Quanto pesa uma xícara de farinha? Quantos gramas têm 7 colheres de chocolate? A calculadora responde.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="telas">
+    <div class="largura">
+      <div class="titulo-secao">
+        <h2>Veja o programa por dentro</h2>
+        <p>Telas de verdade do Doce Contas.</p>
+      </div>
+
+      <div class="tela">
+        <div class="imagem"><img src="img/precificacao.png" alt="Tela de precificação: custo, margem desejada, preço sugerido, preço cobrado, lucro e margem real de cada produto" loading="lazy" width="1366" height="705"></div>
+        <div>
+          <h3>Precificação</h3>
+          <p>Cada produto com custo, margem, preço sugerido e o lucro real do preço que você cobra.</p>
+          <ul><li>Aviso quando a margem está abaixo da desejada</li><li>Margem padrão que você define</li><li>Produtos, kits e caixas com várias receitas</li></ul>
+        </div>
+      </div>
+
+      <div class="tela invertida">
+        <div class="imagem"><img src="img/receita.png" alt="Receita aberta mostrando ingredientes, quantidades, custo de cada um, rendimento e custo por unidade" loading="lazy" width="1366" height="705"></div>
+        <div>
+          <h3>Receitas com custo por unidade</h3>
+          <p>Quanto rende, quanto custa a receita inteira e quanto sai cada unidade — sempre com os preços mais recentes dos ingredientes.</p>
+          <ul><li>Rendimento em unidades, gramas ou litros</li><li>Medidas caseiras convertidas sozinhas</li><li>Modo de preparo guardado junto</li></ul>
+        </div>
+      </div>
+
+      <div class="tela">
+        <div class="imagem"><img src="img/relatorios.png" alt="Relatórios com faturamento, lucro, margem, número de vendas, ticket médio e gráfico mês a mês" loading="lazy" width="1366" height="705"></div>
+        <div>
+          <h3>Relatórios do seu negócio</h3>
+          <p>Faturamento, lucro, margem e ticket médio por dia, mês ou período, comparando com o anterior.</p>
+          <ul><li>Mais vendidos e mais lucrativos</li><li>Descontos e taxas de aplicativos</li><li>Salvar em PDF</li></ul>
+        </div>
+      </div>
+
+      <div class="tela invertida">
+        <div class="imagem celulares">
+          <img src="img/celular-inicio.png" alt="Doce Contas no celular: resumo do mês" loading="lazy" width="412" height="900">
+          <img src="img/celular-preco.png" alt="Doce Contas no celular: calcular preço de venda" loading="lazy" width="412" height="900">
+        </div>
+        <div>
+          <h3>No computador e no celular</h3>
+          <p>A mesma conta nos dois. Cadastre no computador e consulte no celular — os dados ficam salvos na nuvem, com segurança.</p>
+          <ul><li>Windows 10 ou 11</li><li>Android 6 ou mais novo</li><li>Atualiza sozinho</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="largura">
+      <div class="titulo-secao">
+        <h2>Para quem vende comida</h2>
+        <p>Se você compra ingredientes, faz receitas e vende, o Doce Contas é para você.</p>
+      </div>
+      <div class="publico">
+        <span>Confeitarias</span><span>Bolos e doces</span><span>Restaurantes</span><span>Marmitas</span><span>Salgados</span><span>Lanchonetes</span><span>Padarias</span><span>Pizzarias</span><span>Delivery</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="precos" id="precos">
+    <div class="largura">
+      <div class="titulo-secao">
+        <h2>Preço simples</h2>
+        <p>Teste grátis por 7 dias. Depois, escolha o plano. Sem fidelidade.</p>
+      </div>
+      <div class="planos">
+        <div class="plano">
+          <h3>Teste grátis</h3>
+          <p class="valor">R$ 0</p>
+          <p class="periodo">por 7 dias</p>
+          <ul><li>Tudo liberado</li><li>Sem cartão</li><li>Seus dados ficam guardados</li></ul>
+        </div>
+        <div class="plano">
+          <h3>Mensal</h3>
+          <p class="valor">R$ 24,90</p>
+          <p class="periodo">por mês</p>
+          <ul><li>Computador e celular</li><li>Pix ou cartão</li><li>Suporte pelo chat do programa</li></ul>
+        </div>
+        <div class="plano destaque">
+          <span class="selo">Economia</span>
+          <h3>Anual</h3>
+          <p class="valor">R$ 249,90</p>
+          <p class="periodo">por ano · equivale a R$ 20,83 por mês</p>
+          <ul><li>Tudo do mensal</li><li>Economia de R$ 48,90 no ano</li><li>Pix ou cartão</li></ul>
+        </div>
+      </div>
+      <p class="nota-preco">A assinatura é feita dentro do programa, em “Assinar”. Pagamento seguro pela InfinitePay. Se comprar antes de vencer, os dias novos somam aos que faltam.</p>
+    </div>
+  </section>
+
+  <section id="instalar">
+    <div class="largura">
+      <div class="titulo-secao">
+        <h2>Como instalar</h2>
+        <p>Baixe, instale e crie sua conta. Leva uns 2 minutos.</p>
+      </div>
+      <div class="instalar">
+        <div class="passos">
+          <h3><svg><use href="#i-windows"/></svg> No computador (Windows)</h3>
+          <ol>
+            <li>Clique em <strong>Baixar para Windows</strong> e abra o arquivo baixado.</li>
+            <li>Se aparecer “O Windows protegeu o computador”, clique em <strong>Mais informações</strong> e depois em <strong>Executar assim mesmo</strong>.</li>
+            <li>Siga o instalador e abra o Doce Contas pelo ícone na área de trabalho.</li>
+            <li>Crie sua conta com seu e-mail — você recebe um código para confirmar.</li>
+          </ol>
+          <p class="dica">O aviso do Windows aparece com programas novos que ainda não são muito baixados. O Doce Contas é seguro e se atualiza sozinho.</p>
+          <a class="botao primario baixar-windows" href="#instalar"><svg><use href="#i-windows"/></svg><span class="rotulo">Baixar para Windows</span></a>
+        </div>
+        <div class="passos">
+          <h3><svg><use href="#i-android"/></svg> No celular (Android)</h3>
+          <ol>
+            <li>No celular, toque em <strong>Baixar para Android</strong> e abra o arquivo baixado.</li>
+            <li>Se pedir, toque em <strong>Configurações</strong> e ligue <strong>Permitir desta fonte</strong>. Depois volte.</li>
+            <li>Toque em <strong>Instalar</strong> e abra o Doce Contas.</li>
+            <li>Entre com a mesma conta do computador (ou crie uma nova).</li>
+          </ol>
+          <p class="dica">Em breve o Doce Contas também estará na Play Store.</p>
+          <a class="botao primario baixar-android" href="#instalar"><svg><use href="#i-android"/></svg><span class="rotulo">Baixar para Android</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="perguntas">
+    <div class="largura">
+      <div class="titulo-secao"><h2>Dúvidas comuns</h2></div>
+      <div class="perguntas">
+        <details><summary>Preciso pagar para testar?</summary><p>Não. Você usa tudo de graça por 7 dias, sem cadastrar cartão. Depois, para continuar cadastrando e editando, é só assinar dentro do programa.</p></details>
+        <details><summary>O que acontece se a assinatura vencer?</summary><p>Seus dados continuam guardados e você continua vendo tudo. Para voltar a cadastrar e editar, basta renovar.</p></details>
+        <details><summary>A renovação é automática?</summary><p>Não. O programa avisa quando faltar pouco para vencer e você decide se quer renovar, por Pix ou cartão.</p></details>
+        <details><summary>Funciona sem internet?</summary><p>O Doce Contas precisa de internet para salvar e buscar seus dados na nuvem — é assim que o computador e o celular ficam sempre iguais.</p></details>
+        <details><summary>Meus dados ficam seguros?</summary><p>Sim. Cada conta só vê os próprios dados, a conexão é protegida e nada é vendido ou usado para propaganda. Veja a <a href="privacidade.html">Política de Privacidade</a>.</p></details>
+        <details><summary>Tem iPhone?</summary><p>Por enquanto o Doce Contas funciona no Windows e no Android.</p></details>
+        <details><summary>Como falo com o suporte?</summary><p>Pelo balão de conversa dentro do programa, ou pelo e-mail <a href="mailto:docecontaa.app@gmail.com">docecontaa.app@gmail.com</a>.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="chamada">
+    <div class="largura">
+      <div class="caixa">
+        <img src="img/mascote.png" alt="Mascote do Doce Contas: chef de bigode com avental azul" width="220" height="673">
+        <div>
+          <h2>Pare de chutar o preço.</h2>
+          <p>Comece hoje: 7 dias grátis, no computador e no celular.</p>
+          <div class="baixar">
+            <a class="botao primario baixar-windows" href="#instalar"><svg><use href="#i-windows"/></svg><span class="rotulo">Baixar para Windows</span></a>
+            <a class="botao secundario baixar-android" href="#instalar"><svg><use href="#i-android"/></svg><span class="rotulo">Baixar para Android</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="largura">
+    <span>© 2026 Doce Contas · Florianópolis/SC</span>
+    <nav>
+      <a href="termos.html">Termos de Uso</a>
+      <a href="privacidade.html">Política de Privacidade</a>
+      <a href="mailto:docecontaa.app@gmail.com">docecontaa.app@gmail.com</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Os botões de baixar apontam sempre para a última versão publicada
+  // (o mesmo arquivo que o programa usa para se atualizar).
+  (function () {
+    var pasta = 'https://redlfrohpqoqwjbisndt.supabase.co/storage/v1/object/public/atualizacoes/';
+    function mb(bytes) { return (bytes / 1048576).toFixed(0).replace('.', ',') + ' MB'; }
+    fetch(pasta + 'versao.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (v) {
+        if (!v || !v.arquivo) return;
+        var exe = pasta + encodeURIComponent(v.arquivo);
+        document.querySelectorAll('.baixar-windows').forEach(function (a) {
+          a.href = exe; a.setAttribute('download', '');
+          a.title = 'Doce Contas ' + v.versao + ' para Windows' + (v.tamanho ? ' (' + mb(v.tamanho) + ')' : '');
+        });
+        if (v.android && v.android.arquivo) {
+          var apk = pasta + encodeURIComponent(v.android.arquivo);
+          document.querySelectorAll('.baixar-android').forEach(function (a) {
+            a.href = apk; a.setAttribute('download', '');
+            a.title = 'Doce Contas ' + v.versao + ' para Android' + (v.android.tamanho ? ' (' + mb(v.android.tamanho) + ')' : '');
+          });
+        }
+        var info = document.getElementById('versao-atual');
+        if (info) {
+          info.textContent = 'Versão ' + v.versao + ' · Windows ' + (v.tamanho ? mb(v.tamanho) : '') +
+            (v.android && v.android.tamanho ? ' · Android ' + mb(v.android.tamanho) : '') +
+            ' · Uma conta só para o computador e o celular.';
+        }
+      })
+      .catch(function () { /* sem internet: os botões levam para "Como instalar" */ });
+  })();
+</script>
+</body>
+</html>
